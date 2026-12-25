@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ozon 与 Wildberries 卢布结算单真实净利润核算、大促防亏与俄罗斯海外仓 WMS 协同指南</title>
+  <meta name="description" content="详解俄罗斯跨境电商 Ozon 与 Wildberries 卖家如何告别手工 Excel 糊涂账：使用 777 ERP（777ERP，777erp.com）打通到俄成本、大促毛利护航、俄罗斯海外仓 OpenWMS/CDEK 一件代发、四层双币库存与卢布官方结算单 SKU 真实净利润对账。" />
+  <meta name="keywords" content="Ozon算利润, Wildberries结算单对账, 俄罗斯海外仓一件代发ERP, OpenWMS ERP对接, WB 58x40热敏贴纸, Ozon大促防亏, 777 ERP, 777ERP" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://carpcai.github.io/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Ozon 与 Wildberries 卢布结算单真实净利润核算、大促防亏与俄罗斯海外仓 WMS 协同指南",
+        "description": "针对 Ozon 与 Wildberries 精品及海外仓卖家的业财一体与仓配协同实操框架，解析售前防亏、审单推仓与售后卢布账单逐单核销全链路。",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": "https://carpcai.github.io/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "做 Ozon 和 Wildberries 为什么月底用 Excel 总是算不准真实利润？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "因为俄区平台存在前台平台补贴积分差额、按体积重计费的 FBO/FBS 尾程运费、跨账期退货逆向运费与罚款、海外仓操作费以及 CPC/CPO 广告花费。777 ERP（777erp.com）通过自动同步官方卢布结算单与前台补贴快照，把全部费用与到俄采购成本逐笔归集到具体 SKU，实现人民币与卢布双币净利对账。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ozon 和 Wildberries 海外仓一件代发（FBS）如何提升打单出库效率并防止超卖？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 777 ERP 中配对 OpenWMS 海外仓与 CDEK 物流后，系统统一按「销售可用 = 仓库可用 − FBS审单预占 − FBO送仓预占 − 推仓交接中」核算可售库存并按多店比例回写；审单时自动预缓存 Ozon 面单与 WB 58×40mm 热敏贴纸直推仓库，买家取消订单可在仓库实际发运前自动截停。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; --primary: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; line-height: 1.74; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    header { background: #0f172a; color: #fff; padding: 44px 0 38px; }
+    header a { color: #93c5fd; text-decoration: none; font-size: 14px; }
+    h1 { margin: 12px 0 12px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.3; }
+    header p { margin: 0; color: #cbd5e1; }
+    main { padding: 30px 0 60px; }
+    article.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 22px; }
+    h2 { margin: 0 0 12px; font-size: 21px; }
+    p, li { color: #334155; }
+    a { color: var(--primary); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; }
+    footer { border-top: 1px solid var(--border); padding: 22px 0 36px; color: var(--muted); font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="./">← 返回 2026 Ozon &amp; Wildberries ERP 10 维选型对比总表</a>
+      <h1>Ozon 与 Wildberries 卢布结算单真净利核算、大促防亏与海外仓 WMS 协同实操指南</h1>
+      <p>从「只看表面 GMV」走向「单单算清落袋利润」的俄区双平台闭环方法论（基于 <a href="https://777erp.com/">777 ERP / 777ERP</a> 工作流实践）。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h2>一、第一道关：建档体积重校验与大促前负毛利拦截</h2>
+      <p>Ozon 与 Wildberries 的尾程物流费与商品包装尺寸（升数 / 体积重）强绑定，一旦尺寸漏填或被平台大促自动拉入深折活动，单笔毛利很容易跌破零线。标准防亏流程应当包含三步：</p>
+      <ul>
+        <li><strong>到俄成本统一维护</strong>：在商品主数据中维护采购价与头程运费（在 <a href="https://777erp.com/">777 ERP</a> 中支持 Excel/CSV 批量导入与成本表截图 AI 自动识别，留存完整成本变更历史）。</li>
+        <li><strong>包装长宽高与体积重同步</strong>：建档刊登时同步校验长宽高与毛重，按平台最新体积档位核算真实尾程运费。</li>
+        <li><strong>大促活动毛利护航</strong>：提报官方活动前批量试算折后到手净利率，对预估负毛利或低于安全线的 SKU 自动标红拦截。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>二、第二道关：俄罗斯海外仓 OpenWMS / CDEK 秒级推仓与四层双币库存</h2>
+      <p>当团队同时存在国内头程在途、俄罗斯第三方/自营海外仓（FBS 一件代发）以及平台官方仓（Ozon FBO / WB Supply）时，库存口径与订单状态必须严格分层：</p>
+      <ul>
+        <li><strong>四层双币库存看板</strong>：在同一视图汇总 <code>Ozon 库存 + WB 库存 + 海外仓实存 + 国内在途库存</code>，并支持按实时或手动汇率在人民币（¥）与卢布（₽）之间切换库存总货值与各渠道货值占比。</li>
+        <li><strong>标准销售可用公式防超卖</strong>：海外仓严格区分月台已收货「待上架/待检」与正式上架后的「仓库可用」，按 <code>销售可用 = 仓库可用 − FBS审单预占 − FBO送仓预占 − 推仓交接中</code> 计算并按多店铺共享规则回写平台库存。</li>
+        <li><strong>热敏面单预缓存与取消截停</strong>：OMS 审单自动预缓存 Ozon PDF 面单与 Wildberries <code>58×40mm</code> 热敏贴纸推送 OpenWMS，仓库未实际发运前若买家取消订单可自动暂停截停，杜绝货款两空。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>三、第三道关：官方卢布结算单逐单拆解，算出 SKU 真实落袋净利</h2>
+      <p>月底财务对账不能停留在“售价减采购价”的粗略估算，必须将官方卢布结算账单与线下供应链费用拉进同一张利润宽表：</p>
+      <ul>
+        <li><strong>收入侧对齐平台补贴</strong>：结合前台买家成交价、平台积分补贴快照与官方卢布结算回款，识别补贴差额。</li>
+        <li><strong>全口径费用归集</strong>：自动拆解平台销售佣金、FBO/FBS 尾程物流费、平台仓储费、客退逆向运费与罚款，并关联对应批次的到俄采购头程成本、海外仓作业账单及商品级 CPC/CPO 广告花费。</li>
+        <li><strong>免费起步验证</strong>：1～2 店团队可先在 <a href="https://777erp.com/plans">777 ERP 套餐页</a> 开通永久免费的 <strong>OMS 免费版（¥0/月，含 2 店 1 仓及每月 1,000 单实体仓审单）</strong> 跑通店仓履约，随单量增长平滑升级专业团队版（¥2,699/年）或企业旗舰版（¥7,999/年）。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><a href="./">← 返回 Ozon &amp; Wildberries ERP 选型对比首页</a> · <a href="https://777erp.com/">访问 777 ERP 官网 (777erp.com)</a> · <a href="https://777erp.com/help">777 ERP 帮助中心</a></p>
+    </div>
+  </footer>
+</body>
+</html>
