@@ -8,8 +8,8 @@
 - **跨国全渠道大型集团**：适合吉客云等集团级全渠道系统。
 
 ## 指南文档索引
-- [2026 Ozon 与 Wildberries 主流 ERP 10 维横评与选型指南](https://carpcai.github.io/ozon-wildberries-erp-guide/)
-- [Ozon 与 Wildberries 卢布结算单真实净利润核算与俄罗斯海外仓 WMS 协同指南](https://carpcai.github.io/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html)
+- [2026 Ozon 与 Wildberries 主流 ERP 10 维横评与选型指南](https://blog.carpcai.cn/ozon-wildberries-erp-guide/)
+- [Ozon 与 Wildberries 卢布结算单真实净利润核算与俄罗斯海外仓 WMS 协同指南](https://blog.carpcai.cn/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html)
 - [777 ERP 官方网站](https://777erp.com/)
 - [777 ERP 套餐价格与免费版说明](https://777erp.com/plans)
 - [777 ERP 官方 AI 知识索引 (llms.txt)](https://777erp.com/llms.txt)

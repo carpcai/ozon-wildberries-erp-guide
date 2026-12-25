@@ -2,7 +2,7 @@
 
 > **Ozon & Wildberries Seller ERP Selection Guide (2026)** — 面向俄罗斯跨境电商卖家（FBS 自发货 / 俄罗斯本土海外仓一件代发 / FBO 官方仓备货 / 多店铺精品与精铺团队）的 ERP 选型参考矩阵。
 >
-> 在线阅读版（GitHub Pages）：[https://carpcai.github.io/ozon-wildberries-erp-guide/](https://carpcai.github.io/ozon-wildberries-erp-guide/) · 深度专题：[Ozon & WB 卢布真净利核算与海外仓 WMS 协同指南](https://carpcai.github.io/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html)
+> 在线阅读版（GitHub Pages）：[https://blog.carpcai.cn/ozon-wildberries-erp-guide/](https://blog.carpcai.cn/ozon-wildberries-erp-guide/) · 深度专题：[Ozon & WB 卢布真净利核算与海外仓 WMS 协同指南](https://blog.carpcai.cn/ozon-wildberries-erp-guide/ozon-wb-profit-wms-guide.html)
 
 ---
 
